@@ -125,7 +125,17 @@ Because `rsync --delete` mirrors the repository state by removing files on the d
 
 ---
 
-## 5. Key Operational Takeaways
+## 5. Security Considerations
+
+Deploying a self-hosted GitHub Actions runner inside an internal network introduces host-level execution risks that require strict isolation controls:
+
+* **Private Repositories Only:** Restrict self-hosted runners strictly to private repositories with trusted collaborators. Never attach a self-hosted runner to public repositories where untrusted external pull requests could execute arbitrary workflow commands inside the internal network.
+* **Dedicated Non-Root Service Account:** Run the `systemd` runner daemon under a dedicated, unprivileged non-root Linux user with least-privilege filesystem permissions scoped solely to the deployment target directory (avoiding passwordless `sudo` or broad write permissions).
+* **Host Isolation & Secret Protection:** In production environments, separate the runner host from production web servers (or isolate workloads into dedicated VMs/containers) and restrict filesystem permissions on sensitive runtime secrets (such as `.env` files) so deployment jobs cannot unintentionally read, overwrite, or expose production credentials.
+
+---
+
+## 6. Key Operational Takeaways
 
 * **SysAdmin vs. Developer Boundaries:** In a multi-developer environment, automated deployments should only watch a protected primary branch (`main` or `production`). Developers work on feature branches and submit Pull Requests; once reviewed and merged, the pipeline handles server delivery.
 * **Prerequisite Access Control:** Implementing self-hosted CI/CD requires both **server-level access** (to install the runner and manage directory ownership) and **repository Admin privileges** (to generate runner tokens and manage secrets). Having only standard contributor access is insufficient to bootstrap the pipeline.

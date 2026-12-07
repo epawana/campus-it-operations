@@ -159,6 +159,19 @@ add action=dst-nat chain=dstnat comment="Redirect UDP 53 to FamilyShield Seconda
 
 ## Operational Verification & Disaster Recovery Drills
 
+### Dual-WAN Failover Drill Results
+
+| Test Scenario / Metric | Observed Behavior / Result |
+| :--- | :--- |
+| **Primary ISP Normal** | Egress traffic routed via primary ISP gateway (`ether2-WAN1`). |
+| **Primary ISP Disconnected** | Automatic failover to secondary ISP gateway (`ether1-WAN2`). |
+| **Recovery Time** | Approximately 12 seconds (measured via continuous ICMP ping and RouterOS recursive route table inspection). |
+| **Primary ISP Restored** | Automatic failback to primary ISP gateway (`ether2-WAN1`). |
+
+> **Note:** Internal LAN-to-LAN routing across campus and administrative subnets remained uninterrupted throughout the failover and failback drill.
+
+### Additional Operational Checks
+
 - [x] **Redundant Uplink Black-Hole Drill:** Simulated optical signal failure on Primary Interface `ether2-WAN1`. Verified automated failover with approximately 12-second recovery time as routing tables transitioned egress traffic to the Secondary ISP while internal LAN-to-LAN core routing remained unaffected.
 - [x] **External Port Scan Verification:** Executed external `nmap -sS -sU -PN` scan across the sanitized public WAN interface (`203.0.113.2`). Confirmed ports `53 (DNS)`, `80 (HTTP)`, `8291 (WinBox)`, and `22 (SSH)` returned `filtered/closed` from untrusted networks.
 - [x] **Captive Portal Bypass Validation:** Verified biometric systems, surveillance cameras, and internal servers maintained persistent connection through IP bindings without captive portal redirects.
