@@ -13,7 +13,7 @@ This runbook details the setup of a bare-metal Proxmox Virtual Environment (PVE)
 | **Networking** | `vmbr0` | Bridged physical adapter (`eno1` / `eth0`) |
 | **Storage** | Local ZFS / LVM-Thin | System images, container rootfs, and ISOs |
 | **VM (ID: 100)** | Windows 11 Workstation | UEFI/OVMF, vTPM 2.0, Raw Storage Passthrough, VirtIO |
-| **CT (ID: 200)** | MeshCentral Server | Unprivileged LXC (Reference: [MeshCentral Documentation](../services/meshcentral-lxc-deployment.md)) |
+| **CT (ID: 200)** | MeshCentral Server | Unprivileged LXC (Reference: [MeshCentral Documentation](./meshcentral_lxc_deployment_guide.md)) |
 
 ---
 
@@ -70,11 +70,11 @@ To achieve bare-metal drive performance and allow the Windows guest direct physi
    ```bash
    ls -l /dev/disk/by-id/
    ```
-   *Identify the persistent ID (e.g., `ata-Samsung_SSD_870_EVO_S6PENH0W...` or `nvme-...`). Do not use `/dev/sdX` as device paths can change on reboot.*
+   *Identify the persistent ID (e.g., `ata-Samsung_SSD_870_EVO_<SERIAL_ID>` or `nvme-<SERIAL_ID>`). Do not use `/dev/sdX` as device paths can change on reboot.*
 
 2. **Map the physical disk to the VM:**
    ```bash
-   qm set 100 -scsi1 /dev/disk/by-id/ata-Samsung_SSD_870_EVO_XXXXX
+   qm set 100 -scsi1 /dev/disk/by-id/ata-Samsung_SSD_870_EVO_<SERIAL_ID>
    ```
 
 3. **Enable SCSI Controller Optimization:**
@@ -103,9 +103,9 @@ To achieve bare-metal drive performance and allow the Windows guest direct physi
 
 | Service ID | Type | Role | Documentation |
 | :--- | :--- | :--- | :--- |
-| **CT 200** | LXC (Debian/Ubuntu) | Centralized Device Management (MeshCentral) | [`meshcentral-lxc-deployment.md`](../services/meshcentral-lxc-deployment.md) |
+| **CT 200** | LXC (Debian/Ubuntu) | Centralized Device Management (MeshCentral) | [`meshcentral_lxc_deployment_guide.md`](./meshcentral_lxc_deployment_guide.md) |
 
-*Note: Core service configurations are decoupled from hypervisor host storage to allow seamless portability and independent backup routines.*
+*Note: Core service configurations are decoupled from hypervisor host storage to simplify portability and independent backup routines.*
 
 ---
 

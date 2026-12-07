@@ -7,7 +7,7 @@ This technical runbook details the network integration, communication parameter 
 ## 2. Hardware Architecture & Network Placement
 
 ```
-                  [ Institutional Core Network / Admin VLAN 10 ]
+                  [ Institutional Core Network / Admin Subnet (192.168.10.0/24) ]
                                          |
                        +-----------------+-----------------+
                        |                                   |
@@ -28,7 +28,7 @@ This technical runbook details the network integration, communication parameter 
 | **Terminal Model** | Solution X100-C | Standalone Optical Sensor (ZMM platform) |
 | **Interface Options** | TCP/IP (Ethernet RJ45), USB Host/Client | RJ45 10/100 Mbps primary |
 | **Default Port** | `4370` (TCP/UDP) | Standard protocol communication port |
-| **Authentication Security** | 6-digit Communication Key (`CommKey`) | Encrypts and authorizes socket handshake |
+| **Authentication Security** | 6-digit Communication Key (`CommKey`) | Authorizes the device communication handshake |
 | **Capacity** | ~10,000 Fingerprints / 100,000 Log Events | Offline non-volatile flash storage |
 
 ---
@@ -95,7 +95,7 @@ To safeguard the terminal against unauthorized polling or network-level disrupti
                        -Protocol TCP `
                        -Action Allow
    ```
-2. **VLAN Segregation:** Isolate attendance units inside the management/administrative VLAN; drop inter-VLAN routing originating from guest or student subnets.
+2. **Subnet-Level Network Segmentation:** Place attendance terminals on the dedicated administrative subnet (`192.168.10.0/24`) with interface-based network isolation; apply router firewall rules to drop traffic originating from guest or student subnets.
 
 ---
 
@@ -103,7 +103,7 @@ To safeguard the terminal against unauthorized polling or network-level disrupti
 
 | Incident Symptom | Root Cause | Diagnosis & Resolution Steps |
 | :--- | :--- | :--- |
-| **"Can't connect to device" via software** | IP conflict or mismatched Comm Key | 1. Ping `192.168.10.220`. If no response, verify RJ45 link lights and switch port VLAN.<br>2. Check if another host hijacked the IP: `arp -a`.<br>3. Verify the **COM Key** on the device matches the software password. |
+| **"Can't connect to device" via software** | IP conflict or mismatched Comm Key | 1. Ping `192.168.10.220`. If no response, verify RJ45 link lights, switch port connectivity, and subnet assignment.<br>2. Check if another host hijacked the IP: `arp -a`.<br>3. Verify the **COM Key** on the device matches the software password. |
 | **Ping replies, but software connection fails (Socket Error)** | Port `4370` blocked or hung device daemon | 1. Test socket open: `Test-NetConnection 192.168.10.220 -Port 4370`.<br>2. If failed, power cycle the X100-C (unplug power barrel jack for 15s) to flush frozen TCP listeners. |
 | **Terminal clock drifts / logs show wrong timestamps** | Internal RTC drift; lack of NTP sync | 1. Connect via software -> select device -> click **Synchronize Time**.<br>2. Replace internal CR2032 button battery on the mainboard if time resets after power loss. |
 | **Fingerprint reading delay / High rejection rate** | Dirty optical prism or dry skin conditions | 1. Clean sensor glass using lint-free microfiber dampened with ethanol.<br>2. Lower recognition threshold (1:N Match) from strict to standard in device firmware settings. |

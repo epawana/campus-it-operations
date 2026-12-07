@@ -1,15 +1,15 @@
-# AWS Zero-Trust VPC Architecture: Bastion Jump Host & Split-Tunnel WireGuard VPN
+# AWS Segmented VPC Lab: Bastion Jump Host & Split-Tunnel WireGuard VPN
 
 ## 1. Project Overview
-This lab demonstrates the design and implementation of a segmented **Virtual Private Cloud (VPC)** architecture in Amazon Web Services (`ap-southeast-2` / Sydney). The primary objective is to enforce **Zero-Trust network isolation** for internal backend workloads—ensuring private instances have zero direct exposure to the public internet while maintaining secure administrative access via **SSH Agent Forwarding** and an encrypted **Split-Tunnel WireGuard VPN**.
+This self-directed cloud lab demonstrates the design and implementation of a segmented **Virtual Private Cloud (VPC)** architecture in Amazon Web Services (`ap-southeast-2` / Sydney). The primary objective is to implement **private subnet network isolation and least-privilege access controls** for internal backend workloads—ensuring private instances have no direct exposure to the public internet while maintaining administrative access via **SSH Agent Forwarding** and an encrypted **Split-Tunnel WireGuard VPN**.
 
 ### Key Architectural Goals
-* **Network Segmentation:** Separate public-facing gateway resources from isolated internal servers using custom CIDR blocks (`10.10.0.0/16`).
-* **Zero Public Exposure:** Deploy internal application servers without public IPv4 addresses or outbound NAT Gateways, eliminating unnecessary attack surfaces and hourly NAT costs.
+* **Subnet-Level Network Segmentation:** Separate public-facing gateway resources from isolated internal servers using custom CIDR blocks (`10.10.0.0/16`).
+* **No Direct Public Exposure:** Deploy internal application servers without public IPv4 addresses or outbound NAT Gateways, reducing unnecessary attack surfaces and avoiding hourly NAT Gateway charges.
 * **Secure Administrative Access:** Implement two progressive access methods:
   1. **Bastion Jump Host (`ssh -A`)** using strict Security Group chaining.
   2. **Split-Tunnel WireGuard VPN (`UDP 51820`)** routing only internal VPC (`10.10.0.0/16`) and VPN (`10.200.0.0/24`) traffic through the encrypted tunnel.
-* **FinOps & Cost Governance:** Enforce a `$0.01` Zero-Spend AWS Budget alert and practice full lifecycle teardown (`Terminate` EC2 instances and verify zero orphaned EBS volumes or Elastic IPs) to keep total lab expenditure at **$0.01**.
+* **Cost Monitoring & Lifecycle Cleanup:** Configured a `$0.01` AWS Budgets alert for **cost monitoring and threshold alerting** (AWS Budgets alerts provide notification only and do not enforce automated spending caps or trigger automatic instance shutdowns). Actual spend was kept to **$0.01** through manual lifecycle teardown—terminating EC2 instances and verifying zero orphaned EBS volumes or Elastic IPs upon lab completion.
 
 ---
 
@@ -86,7 +86,7 @@ Instead of allowing broad CIDR ranges on internal servers, **Security Group Chai
 1. Created **`Lab-ZeroTrust-vpc`** (`10.10.0.0/16`) in `ap-southeast-2` with 1 Availability Zone (`ap-southeast-2a`).
 2. Configured two distinct route tables:
    * **`Lab-ZeroTrust-rtb-public`**: Routes `0.0.0.0/0` to **`Lab-ZeroTrust-igw`** (Internet Gateway).
-   * **`Lab-ZeroTrust-rtb-private1`**: Contains only the local VPC route (`10.10.0.0/16 -> local`), keeping the subnet completely air-gapped from direct internet ingress/egress.
+   * **`Lab-ZeroTrust-rtb-private1`**: Contains only the local VPC route (`10.10.0.0/16 -> local`), keeping the subnet isolated from direct internet ingress and egress.
 3. Enabled *Auto-assign public IPv4 address* exclusively on the public subnet.
 
 ![AWS VPC Resource Map](../images/01-aws-vpc-resource-map.png)
@@ -151,7 +151,7 @@ AllowedIPs = 10.10.0.0/16, 10.200.0.0/24
 Endpoint = <BASTION_PUBLIC_IP>:51820
 ```
 
-Once the tunnel handshake succeeded, direct SSH access to the private instance worked seamlessly without public exposure:
+Once the tunnel handshake succeeded, direct SSH access to the private instance worked over the private VPC address without public exposure:
 
 ```powershell
 ssh -i .\aws-lab-key.pem ubuntu@10.10.2.185
@@ -177,3 +177,4 @@ Upon completion and documentation capture:
 1. Deactivated the `AWS-ZeroTrust-Lab` WireGuard tunnel on the client workstation.
 2. Terminated both EC2 instances (`VPN-Bastion-Gateway` and `Internal-App-Server`) to release compute and attached EBS volumes.
 3. Verified **0 allocated Elastic IPs** and **0 unattached EBS Volumes**, keeping non-compute VPC constructs (`Lab-ZeroTrust-vpc`, Subnets, Route Tables, IGW, and Security Groups) intact at **$0.00/hour**.
+4. Confirmed via AWS Budgets **cost monitoring and threshold alerting** that no unexpected charges accrued after manual instance termination.

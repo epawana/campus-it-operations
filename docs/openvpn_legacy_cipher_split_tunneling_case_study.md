@@ -99,4 +99,4 @@ By default, the `redirect-gateway def1` directive routed all general internet tr
 ## 5. Verification & Outcome
 - **Tunnel Stability:** Verified `tun0` interface initialization (`Initialization Sequence Completed`) and stable persistent sessions via NetworkManager tray integration.
 - **Routing Validation:** Confirmed external public IP remained on the local ISP (`curl ifconfig.me`) while internal campus hosts responded over the VPN tunnel.
-- **Zero Downtime:** Maintained 100% compatibility for existing Windows VPN clients without modifying production MikroTik firewall or PPP configurations.
+- **Non-Disruptive Client-Side Fix:** Maintained full compatibility for existing Windows VPN clients without modifying production MikroTik firewall or PPP configurations.

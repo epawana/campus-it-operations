@@ -11,10 +11,10 @@ While the device exhibited healthy network connectivity and successful cloud reg
 
 | Parameter | Specification | Note |
 | :--- | :--- | :--- |
-| **Site/Node Name** | `DAPUR` (Kitchen Zone) | Educational Institution Network |
+| **Site/Node Name** | `KITCHEN-XVR` (Kitchen Zone) | Educational Institution Network |
 | **DVR Model** | `DH-XVR5116HS-5M-I3/T` | Dahua WizSense Series (16-Ch, 5MP, AI/SMD Plus) |
-| **Serial Number (SN)** | `BL1314FP********` *(Masked)* | Hardware Unique Identifier |
-| **Device Credential** | `admin` / `Cc******` *(Masked)* | Local Admin Authentication |
+| **Serial Number (SN)** | `[REDACTED_SERIAL_NUMBER]` | Hardware Unique Identifier |
+| **Device Credential** | `admin` / `[REDACTED_PASSWORD]` | Local Admin Authentication |
 | **Client Software (Initial)** | Dahua SmartPSS v2.003.x | Legacy 32-bit Windows Desktop Client |
 | **Connection Protocol** | P2P Cloud (DoLynk Cloud / Easy4ip) | Peer-to-Peer Remote Stream Handshake |
 
@@ -24,7 +24,7 @@ While the device exhibited healthy network connectivity and successful cloud reg
 
 ### Observations
 1. **Desktop Client (SmartPSS Legacy):**
-   - The device entry `DAPUR` consistently showed an **Offline** status (grey indicator).
+   - The device entry `KITCHEN-XVR` consistently showed an **Offline** status (grey indicator).
    - Columns for `Device Type`, `Device Model`, and `Channel Number` returned `N/A`.
    - Older DVR units on the same network (e.g., `DH-XVR1B16-I` Cooper Series) functioned normally with green *Online* status.
 2. **Mobile Client (DMSS):**
@@ -69,18 +69,18 @@ Why does a device register as fully online with valid P2P status on the cloud se
 1. Installed **SmartPSS Lite** on the monitoring workstation.
 2. Navigated to **Device Management > Add Device**:
    - **Method to Add:** `SN (For devices with P2P function)`
-   - **Device Name:** `DAPUR`
-   - **SN:** `BL1314FP********`
+   - **Device Name:** `KITCHEN-XVR`
+   - **SN:** `[REDACTED_SERIAL_NUMBER]`
    - **Group Name:** `Default Group`
    - **User Name:** `admin`
-   - **Password:** `Cc******`
+   - **Password:** `[REDACTED_PASSWORD]`
 3. Saved configuration and verified handshake status.
 
 ---
 
 ## 6. Verification & Result
 
-- **Connection Status:** Instantly transitioned to **Online** (Green badge).
+- **Connection Status:** Transitioned to **Online** (Green badge) immediately upon saving the device configuration.
 - **Metadata Retrieval:**
   - `Device Model`: Correctly identified as `DH-XVR5116HS-5M-I3/T`.
   - `Channel Number`: Accurately resolved all 16 analog/IP video channels.

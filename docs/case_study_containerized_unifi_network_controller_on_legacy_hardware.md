@@ -2,9 +2,9 @@
 
 ## Overview
 
-This repository documents the end-to-end migration of a production **UniFi Network Application (v10.x)** managing 12 wireless Access Points (APs) from a Windows desktop environment to an isolated, containerized Linux stack (**Ubuntu Server 24.04 LTS + Docker Compose**). 
+This case study documents the end-to-end migration of a production **UniFi Network Application (v10.x)** managing 12 wireless Access Points (APs) from a Windows desktop environment to an isolated, containerized Linux stack (**Ubuntu Server 24.04 LTS + Docker Compose**). 
 
-Beyond routine service migration, this deployment required resolving low-level CPU instruction set incompatibilities on legacy enterprise hardware (**Intel Xeon Westmere-EP**), configuring Layer-2 host networking across a Hyper-V hypervisor, and implementing granular MongoDB Role-Based Access Control (RBAC) for automated backup restoration.
+Beyond routine service migration, this deployment required resolving low-level CPU instruction set incompatibilities on legacy server hardware (**Intel Xeon Westmere-EP**), configuring Layer-2 host networking across a Hyper-V hypervisor, and implementing granular MongoDB Role-Based Access Control (RBAC) for automated backup restoration.
 
 ---
 
@@ -17,7 +17,7 @@ Beyond routine service migration, this deployment required resolving low-level C
 ### Architectural Goals
 1. **Service Isolation:** Decouple network management into a dedicated, headless Linux Virtual Machine with automated boot recovery.
 2. **Infrastructure-as-Code (IaC) Portability:** Define the entire application and database stack declaratively via Docker Compose with persistent bind-mounted volumes.
-3. **Zero-Downtime Migration:** Transition 12 active Access Points without disrupting end-user Wi-Fi connectivity.
+3. **Non-Disruptive Client Migration:** Transition 12 active Access Points to the new controller without dropping active end-user Wi-Fi SSIDs (management telemetry briefly unavailable during the ~90-second AP re-adoption window).
 
 ---
 

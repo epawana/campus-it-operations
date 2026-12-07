@@ -9,7 +9,7 @@ This document details the architecture, rollout, configuration, and end-user ena
 ## 2. System Architecture & Topology
 
 ```
-                       [ Institutional LAN / VLAN 30 ]
+                       [ Institutional Lab Subnet (192.168.30.0/24) ]
                                       |
          +----------------------------+----------------------------+
          |                                                         |
@@ -25,7 +25,7 @@ This document details the architecture, rollout, configuration, and end-user ena
 
 | Parameter | Specification | Purpose |
 | :--- | :--- | :--- |
-| **Lab Network Segment** | `192.168.30.0/24` (Lab VLAN) | Segregates classroom broadcast traffic from admin networks |
+| **Lab Network Segment** | `192.168.30.0/24` (Subnet-Level Segmentation) | Segregates classroom broadcast traffic from administrative networks via subnet-level network segmentation |
 | **Discovery Protocol** | IP Subnet Broadcast / Direct Connect | Reliable dynamic client discovery across the lab |
 | **Communication Ports** | TCP/UDP `5405`, `5421` | Command channel, screen streaming, and file transfers |
 | **Host Workstations** | Windows 10/11 Pro (64-bit) | Standardized client and tutor operating environment |
@@ -116,7 +116,7 @@ To prevent student tampering or unauthorized task termination:
 ```
 
 ### 5.1 Real-Time Monitoring & Screen Control
-* **Mosaic Thumbnail View**: Displays real-time 30-fps thumbnails of all connected student monitors.
+* **Mosaic Thumbnail View**: Displays live refreshing thumbnails of all connected student monitors.
 * **Dual-Monitor Tracking**: Automatically detects and switches between primary and secondary display outputs on client stations.
 * **1-to-1 Remote Assistance**: Right-click target student thumbnail -> **Watch / Share / Control** to take mouse/keyboard control with user notification suppressed or flagged.
 
@@ -125,7 +125,7 @@ To prevent student tampering or unauthorized task termination:
 1. **Restricted Web Browsing (Whitelisting):**
    * Path: **Web Control** -> **Approved Sites Only**.
    * Policy: Block all outbound traffic except designated exam URLs:
-     * `https://cbt.[domain_masked].sch.id/*`
+     * `https://cbt.campus.example/*`
      * `https://exam-engine.local/*`
 2. **Application Restriction:**
    * Path: **Application Control** -> **Restricted List**.
@@ -137,7 +137,7 @@ To prevent student tampering or unauthorized task termination:
 
 ## 6. Teacher Training & Onboarding Module
 
-A comprehensive 3-stage training syllabus designed for instructional staff to ensure frictionless classroom adoption.
+A 3-stage training syllabus designed for instructional staff to support consistent classroom adoption.
 
 ### Stage 1: The Basics (Classroom Session Lifecycle)
 * **Starting the Session**: Launch the **Tutor Console** icon from the desktop; verify all student nodes change from gray (offline) to green (connected).

@@ -2,7 +2,7 @@
 
 ## 1. Overview
 
-This runbook documents the deployment, virtualization management, and workload isolation implemented on **Microsoft Hyper-V** (running on Windows Server). The platform was established to consolidate critical institutional internal services, provision virtual switches for LAN segregation, manage virtual storage controllers (VHDX), and ensure high-availability operational runtimes for local Windows/Linux services prior to bare-metal migration.
+This runbook documents the deployment, virtualization management, and workload isolation implemented on **Microsoft Hyper-V** (running on Windows Server). The platform was established to consolidate institutional internal services in a production campus environment, provision virtual switches for interface-based network isolation, manage virtual storage controllers (VHDX), and provide reliable operational runtimes for local Windows and Linux services prior to bare-metal migration.
 
 ## 2. Infrastructure & Hypervisor Architecture
 
@@ -31,7 +31,7 @@ This runbook documents the deployment, virtualization management, and workload i
 
 | Component | Specification | Description | 
 | ----- | ----- | ----- | 
-| **Hypervisor Platform** | Windows Server Hyper-V Role | Enterprise Type-1 Microkernel Hypervisor | 
+| **Hypervisor Platform** | Windows Server Hyper-V Role | Type-1 Microkernel Hypervisor | 
 | **Management Tools** | Hyper-V Manager, PowerShell (`Hyper-V` Module) | Local and Remote Host Orchestration | 
 | **Storage Architecture** | Fixed & Dynamic VHDX on RAID/SSD Pools | High-throughput virtual disk controllers | 
 | **Networking** | Hyper-V Virtual Switch (`vSwitch`) | External (Bridged LAN), Internal, and Private isolation | 

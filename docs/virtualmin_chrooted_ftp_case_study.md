@@ -46,7 +46,7 @@ During initial provisioning and testing, three common issues occurred:
 ## 4. Verification
 * **Authentication & Protocol:** Confirmed successful login via FileZilla using plain FTP on Port 21 (`230 User logged in`), while SSH/SFTP (Port 22) connections remain blocked.
 * **Chroot Jail Enforcement:** Verified that the remote root path resolves strictly to `/` (mapped to `/home/<domain_user>/public_html/<project-folder>`), with parent directory traversal (`..`) completely disabled.
-* **Web Server Compatibility:** Uploaded test assets and confirmed files inherit the primary domain owner's UID/GID, allowing seamless HTTP/HTTPS serving without permission errors.
+* **Web Server Compatibility:** Uploaded test assets and confirmed files inherit the primary domain owner's UID/GID, allowing normal HTTP/HTTPS serving without permission errors.
 
 ---
 

@@ -82,7 +82,7 @@ server {
 ```
 
 ### 4.3 Validation & Service Reload
-Configuration syntax was verified prior to reloading the Nginx worker processes to ensure zero downtime:
+Configuration syntax was verified prior to reloading the Nginx worker processes to perform a graceful reload without dropping active connections:
 ```bash
 sudo nginx -t && sudo systemctl reload nginx
 ```
